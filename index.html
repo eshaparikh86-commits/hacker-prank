@@ -1,111 +1,329 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050607">
-<title>System Alert — Simulation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM BREACH</title>
+
 <style>
-:root{color-scheme:dark;--green:#7dff9b;--red:#ff4141;--bg:#050607}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:#e9f2ed;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-body{overflow-x:hidden}
-#app{min-height:100svh;padding:clamp(14px,3vw,30px);display:flex;flex-direction:column;gap:18px}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9aa6a0;font-size:12px}
-.badge{border:1px solid #5e2929;color:#ff7777;padding:6px 9px;letter-spacing:.12em}
-.panel{border:1px solid #26332b;background:linear-gradient(145deg,#0b100d,#050706);padding:clamp(16px,4vw,32px);width:min(100%,900px);margin:auto;box-shadow:0 0 0 1px #101b14}
-h1{font-size:clamp(27px,7vw,58px);line-height:1.02;margin:12px 0;color:var(--red);letter-spacing:-.04em}
-.sub{color:#a7b2ac;line-height:1.55}
-.terminal{background:#020403;border:1px solid #1b3022;padding:14px;min-height:210px;max-height:38svh;overflow:auto;color:var(--green);font-size:clamp(12px,2.8vw,14px);line-height:1.7}
-.line{white-space:pre-wrap;overflow-wrap:anywhere}
-.warn{color:#ff7777}
-.progress{height:8px;background:#1a211d;margin:18px 0;overflow:hidden}
-#bar{height:100%;width:0;background:var(--red);transition:width .35s}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-button{font:inherit;font-size:14px;min-height:46px;padding:11px 16px;border:1px solid #53635a;background:#111a14;color:#eaf5ed;cursor:pointer}
-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-button.primary{border-color:#ff5555;background:#351010}
-button:active{transform:translateY(1px)}
-.hint{font-size:12px;color:#aab5ae;line-height:1.6}
-#restore{display:none}
-#restore h1{color:var(--green)}
-#bsod{display:none;position:absolute;inset:0;background:#0756a8;color:white;padding:10vh 9vw;font-family:Arial,sans-serif}
-#bsod h2{font-weight:400;font-size:clamp(25px,6vw,48px)}
-#bsod p{max-width:650px;line-height:1.6}
-.footer{font-size:11px;color:#7f8b83;text-align:center}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #020604;
+    color: #00ff66;
+    font-family: Consolas, monospace;
+    overflow: hidden;
+}
+
+header {
+    height: 48px;
+    background: #07130c;
+    border-bottom: 1px solid #00ff66;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    color: #00ff66;
+    letter-spacing: 2px;
+}
+
+.status {
+    color: #ff3333;
+    animation: blink 1s infinite;
+}
+
+main {
+    padding: 18px;
+    height: calc(100vh - 48px);
+    overflow: hidden;
+}
+
+h1 {
+    color: #ff3333;
+    text-shadow: 0 0 15px red;
+    font-size: clamp(25px, 5vw, 48px);
+}
+
+.subtitle {
+    color: #9affb9;
+}
+
+.terminal {
+    height: 36vh;
+    overflow: hidden;
+    border: 1px solid #00ff66;
+    background: #000;
+    padding: 12px;
+    box-shadow: 0 0 15px #00ff6644;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.line {
+    animation: appear 0.2s ease-in;
+}
+
+.warning {
+    color: #ff3333;
+}
+
+.yellow {
+    color: #ffe66d;
+}
+
+.file-area {
+    position: relative;
+    height: 40vh;
+    overflow: hidden;
+    margin-top: 16px;
+}
+
+.file-window {
+    position: absolute;
+    width: min(280px, 85vw);
+    background: #07130c;
+    border: 1px solid #00ff66;
+    box-shadow: 0 0 18px #00ff6655;
+    animation: pop 0.25s ease-out;
+}
+
+.file-title {
+    background: #00ff66;
+    color: #001b09;
+    padding: 7px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.file-content {
+    padding: 12px;
+    color: #b6ffc9;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.progress {
+    height: 8px;
+    background: #102015;
+    margin-top: 8px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #00ff66;
+    animation: load 3s linear forwards;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px;
+    background: #07130c;
+    border-top: 1px solid #00ff66;
+    font-size: 11px;
+    color: #00ff66;
+    text-align: center;
+}
+
+@keyframes blink {
+    50% { opacity: 0.2; }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
 </style>
 </head>
+
 <body>
-<main id="app">
- <div class="top"><span>LOCAL DEMO // BROWSER SIMULATION</span><span class="badge">NO SYSTEM ACCESS</span></div>
- <section class="panel" id="mainPanel">
-  <div class="badge">⚠ SECURITY EVENT — SIMULATED</div>
-  <h1 id="headline">UNUSUAL ACTIVITY<br>DETECTED</h1>
-  <p class="sub" id="description">A fictional system-security sequence is running in this browser tab. No files are being accessed, encrypted, or changed.</p>
-  <div class="terminal" id="terminal" aria-live="polite">
-   <div class="line">[demo] Initializing visual sequence...</div>
-  </div>
-  <div class="progress"><div id="bar"></div></div>
-  <p class="hint" id="instruction">This is only a visual prank. Exit any time using the button below, or press <b>Shift + 1</b>.</p>
-  <div class="actions">
-   <button class="primary" id="exit">Exit simulation</button>
-   <button id="full">Enter fullscreen</button>
-  </div>
-  <p class="hint" id="mobileHint">On phones/tablets, use the on-screen EXIT control. Browsers do not reliably expose hardware volume-button presses to websites, so this page does not intercept them.</p>
- </section>
- <section class="panel" id="restore">
-  <div class="badge">SIMULATION COMPLETE</div>
-  <h1>SYSTEM RESTORED</h1>
-  <p class="sub">All clear. This was a browser-only visual simulation. Nothing on this device was changed.</p>
-  <button id="again">Replay demo</button>
-  <button id="leave">Close this screen</button>
- </section>
- <div class="footer">SAFE PRANK DEMO • Closing this browser tab always ends the simulation.</div>
+
+<header>
+    <span>◈ NIGHTFALL // TERMINAL</span>
+    <span class="status">● SYSTEM ALERT</span>
+</header>
+
+<main>
+    <h1>⚠ UNAUTHORIZED ACCESS</h1>
+
+    <p class="subtitle">
+        Initializing security simulation...
+    </p>
+
+    <div class="terminal" id="terminal"></div>
+
+    <div class="file-area" id="fileArea"></div>
 </main>
-<section id="bsod" aria-label="Fake blue screen simulation">
- <div style="font-size:clamp(48px,12vw,100px)">:(</div>
- <h2>Your device ran into a simulated problem.</h2>
- <p>This is a visual effect inside this webpage, not a real operating-system crash.</p>
- <p>Demo status: <b>SAFE / NO SYSTEM CHANGES</b></p>
- <button id="bsodExit" style="background:#fff;color:#0756a8;border:0">Exit simulation</button>
-</section>
+
+<footer>
+    SIMULATION MODE // NO REAL FILES ARE ACCESSED OR MODIFIED
+</footer>
+
 <script>
-(()=>{
- const terminal=document.getElementById('terminal'),bar=document.getElementById('bar');
- const headline=document.getElementById('headline'),description=document.getElementById('description');
- const mainPanel=document.getElementById('mainPanel'),restore=document.getElementById('restore'),bsod=document.getElementById('bsod');
- const lines=[
-  '[demo] Checking browser environment...',
-  '[demo] Simulating network handshake...',
-  '[demo] Mapping fictional system processes...',
-  '[demo] Verifying demo sandbox...',
-  '[demo] No device files or personal data accessed.',
-  '[demo] Rendering fictional security alert...',
-  '[demo] SIMULATION: SECURITY EVENT DISPLAYED'
- ];
- let timers=[],finished=false;
- function clearTimers(){timers.forEach(clearTimeout);timers=[]}
- function addLine(text,cls=''){const d=document.createElement('div');d.className='line '+cls;d.textContent=text;terminal.appendChild(d);terminal.scrollTop=terminal.scrollHeight}
- function start(){
-  clearTimers();finished=false;restore.style.display='none';mainPanel.style.display='block';bsod.style.display='none';
-  terminal.innerHTML='';bar.style.width='0%';headline.innerHTML='UNUSUAL ACTIVITY<br>DETECTED';
-  description.textContent='A fictional system-security sequence is running in this browser tab. No files are being accessed, encrypted, or changed.';
-  lines.forEach((line,i)=>timers.push(setTimeout(()=>{addLine(line,i===6?'warn':'');bar.style.width=((i+1)/lines.length*100)+'%';if(i===lines.length-1){headline.textContent='SYSTEM COMPROMISED';description.textContent='This alarming screen is entirely simulated. Your device and files are safe.'}},650+i*850)));
-  // Brief fake crash-screen interlude, then return to the simulated alert.
-  timers.push(setTimeout(()=>{mainPanel.style.display='none';bsod.style.display='block'},8200));
-  timers.push(setTimeout(()=>{bsod.style.display='none';mainPanel.style.display='block'},11200));
- }
- function exitDemo(){clearTimers();finished=true;bsod.style.display='none';mainPanel.style.display='none';restore.style.display='block';if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}
- document.getElementById('exit').addEventListener('click',exitDemo);
- document.getElementById('bsodExit').addEventListener('click',exitDemo);
- document.getElementById('again').addEventListener('click',start);
- document.getElementById('leave').addEventListener('click',()=>{exitDemo();document.title='Demo ended';});
- document.getElementById('full').addEventListener('click',()=>{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});});
- document.addEventListener('keydown',e=>{if(e.shiftKey && (e.key==='!' || e.code==='Digit1'))exitDemo();});
- document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement && !finished){/* Normal browser escape remains available. */}});
- start();
-})();
+const terminal = document.getElementById("terminal");
+const fileArea = document.getElementById("fileArea");
+
+let stopped = false;
+let fileCount = 0;
+
+const messages = [
+    "Connecting to remote server...",
+    "Scanning simulated directory...",
+    "Analyzing system response...",
+    "Establishing encrypted connection...",
+    "Running virtual security diagnostics...",
+    "Generating simulated access report...",
+    "Warning: unusual activity detected!",
+    "Loading virtual system modules...",
+    "Simulated data transfer in progress...",
+    "Security protocol activated..."
+];
+
+const fakeFiles = [
+    "SYSTEM_CONFIG.dat",
+    "ACCESS_LOG.txt",
+    "DATABASE_BACKUP.zip",
+    "NETWORK_REPORT.log",
+    "SECURITY_KEYS.tmp",
+    "PROJECT_FILES.enc",
+    "USER_DIRECTORY.sim",
+    "FIREWALL_STATUS.txt",
+    "CORE_PROCESS.bin",
+    "SYSTEM_ARCHIVE.zip"
+];
+
+function addLine(text, className = "") {
+    const line = document.createElement("div");
+    line.className = "line " + className;
+    line.textContent = "> " + text;
+
+    terminal.appendChild(line);
+
+    while (terminal.children.length > 12) {
+        terminal.removeChild(terminal.firstChild);
+    }
+}
+
+function openFakeFile() {
+    if (stopped) return;
+
+    fileCount++;
+
+    const fileName =
+        fakeFiles[Math.floor(Math.random() * fakeFiles.length)];
+
+    const windowBox = document.createElement("div");
+    windowBox.className = "file-window";
+
+    const maxX = Math.max(0, fileArea.clientWidth - 290);
+    const maxY = Math.max(0, fileArea.clientHeight - 120);
+
+    windowBox.style.left = Math.random() * maxX + "px";
+    windowBox.style.top = Math.random() * maxY + "px";
+    windowBox.style.zIndex = fileCount;
+
+    windowBox.innerHTML = `
+        <div class="file-title">
+            ◈ VIRTUAL FILE // ${fileCount}
+        </div>
+
+        <div class="file-content">
+            FILE: ${fileName}<br>
+            STATUS: ANALYZING<br>
+            ACCESS: SIMULATED<br>
+            PROCESS: RUNNING
+
+            <div class="progress">
+                <span></span>
+            </div>
+        </div>
+    `;
+
+    fileArea.appendChild(windowBox);
+
+    // Keep the display from becoming overcrowded.
+    while (fileArea.children.length > 7) {
+        fileArea.removeChild(fileArea.firstChild);
+    }
+}
+
+const terminalTimer = setInterval(() => {
+    if (stopped) return;
+
+    const message =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    const type = Math.random();
+
+    if (type < 0.2) {
+        addLine(message, "warning");
+    } else if (type < 0.4) {
+        addLine(message, "yellow");
+    } else {
+        addLine(message);
+    }
+}, 650);
+
+const fileTimer = setInterval(() => {
+    if (!stopped) {
+        openFakeFile();
+    }
+}, 1400);
+
+// Secret keyboard exit: Shift + 1
+document.addEventListener("keydown", function(event) {
+    if (event.shiftKey && event.code === "Digit1") {
+        stopped = true;
+
+        clearInterval(terminalTimer);
+        clearInterval(fileTimer);
+
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                background:#020604;
+                color:#00ff66;
+                font-family:Consolas,monospace;
+                text-align:center;
+            ">
+                <h1>SIMULATION TERMINATED</h1>
+                <p>All virtual processes stopped.</p>
+                <p>System status: SAFE</p>
+            </div>
+        `;
+    }
+});
+
+addLine("NIGHTFALL TERMINAL INITIALIZED");
+addLine("Starting virtual security simulation...");
+addLine("No real system files will be accessed.");
 </script>
+
 </body>
 </html>
