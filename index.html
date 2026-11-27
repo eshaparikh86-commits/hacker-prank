@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<title>System Alert — Simulation</title>
+<style>
+:root{color-scheme:dark;--green:#7dff9b;--red:#ff4141;--bg:#050607}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#e9f2ed;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{overflow-x:hidden}
+#app{min-height:100svh;padding:clamp(14px,3vw,30px);display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9aa6a0;font-size:12px}
+.badge{border:1px solid #5e2929;color:#ff7777;padding:6px 9px;letter-spacing:.12em}
+.panel{border:1px solid #26332b;background:linear-gradient(145deg,#0b100d,#050706);padding:clamp(16px,4vw,32px);width:min(100%,900px);margin:auto;box-shadow:0 0 0 1px #101b14}
+h1{font-size:clamp(27px,7vw,58px);line-height:1.02;margin:12px 0;color:var(--red);letter-spacing:-.04em}
+.sub{color:#a7b2ac;line-height:1.55}
+.terminal{background:#020403;border:1px solid #1b3022;padding:14px;min-height:210px;max-height:38svh;overflow:auto;color:var(--green);font-size:clamp(12px,2.8vw,14px);line-height:1.7}
+.line{white-space:pre-wrap;overflow-wrap:anywhere}
+.warn{color:#ff7777}
+.progress{height:8px;background:#1a211d;margin:18px 0;overflow:hidden}
+#bar{height:100%;width:0;background:var(--red);transition:width .35s}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:inherit;font-size:14px;min-height:46px;padding:11px 16px;border:1px solid #53635a;background:#111a14;color:#eaf5ed;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.primary{border-color:#ff5555;background:#351010}
+button:active{transform:translateY(1px)}
+.hint{font-size:12px;color:#aab5ae;line-height:1.6}
+#restore{display:none}
+#restore h1{color:var(--green)}
+#bsod{display:none;position:absolute;inset:0;background:#0756a8;color:white;padding:10vh 9vw;font-family:Arial,sans-serif}
+#bsod h2{font-weight:400;font-size:clamp(25px,6vw,48px)}
+#bsod p{max-width:650px;line-height:1.6}
+.footer{font-size:11px;color:#7f8b83;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+ <div class="top"><span>LOCAL DEMO // BROWSER SIMULATION</span><span class="badge">NO SYSTEM ACCESS</span></div>
+ <section class="panel" id="mainPanel">
+  <div class="badge">⚠ SECURITY EVENT — SIMULATED</div>
+  <h1 id="headline">UNUSUAL ACTIVITY<br>DETECTED</h1>
+  <p class="sub" id="description">A fictional system-security sequence is running in this browser tab. No files are being accessed, encrypted, or changed.</p>
+  <div class="terminal" id="terminal" aria-live="polite">
+   <div class="line">[demo] Initializing visual sequence...</div>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <p class="hint" id="instruction">This is only a visual prank. Exit any time using the button below, or press <b>Shift + 1</b>.</p>
+  <div class="actions">
+   <button class="primary" id="exit">Exit simulation</button>
+   <button id="full">Enter fullscreen</button>
+  </div>
+  <p class="hint" id="mobileHint">On phones/tablets, use the on-screen EXIT control. Browsers do not reliably expose hardware volume-button presses to websites, so this page does not intercept them.</p>
+ </section>
+ <section class="panel" id="restore">
+  <div class="badge">SIMULATION COMPLETE</div>
+  <h1>SYSTEM RESTORED</h1>
+  <p class="sub">All clear. This was a browser-only visual simulation. Nothing on this device was changed.</p>
+  <button id="again">Replay demo</button>
+  <button id="leave">Close this screen</button>
+ </section>
+ <div class="footer">SAFE PRANK DEMO • Closing this browser tab always ends the simulation.</div>
+</main>
+<section id="bsod" aria-label="Fake blue screen simulation">
+ <div style="font-size:clamp(48px,12vw,100px)">:(</div>
+ <h2>Your device ran into a simulated problem.</h2>
+ <p>This is a visual effect inside this webpage, not a real operating-system crash.</p>
+ <p>Demo status: <b>SAFE / NO SYSTEM CHANGES</b></p>
+ <button id="bsodExit" style="background:#fff;color:#0756a8;border:0">Exit simulation</button>
+</section>
+<script>
+(()=>{
+ const terminal=document.getElementById('terminal'),bar=document.getElementById('bar');
+ const headline=document.getElementById('headline'),description=document.getElementById('description');
+ const mainPanel=document.getElementById('mainPanel'),restore=document.getElementById('restore'),bsod=document.getElementById('bsod');
+ const lines=[
+  '[demo] Checking browser environment...',
+  '[demo] Simulating network handshake...',
+  '[demo] Mapping fictional system processes...',
+  '[demo] Verifying demo sandbox...',
+  '[demo] No device files or personal data accessed.',
+  '[demo] Rendering fictional security alert...',
+  '[demo] SIMULATION: SECURITY EVENT DISPLAYED'
+ ];
+ let timers=[],finished=false;
+ function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+ function addLine(text,cls=''){const d=document.createElement('div');d.className='line '+cls;d.textContent=text;terminal.appendChild(d);terminal.scrollTop=terminal.scrollHeight}
+ function start(){
+  clearTimers();finished=false;restore.style.display='none';mainPanel.style.display='block';bsod.style.display='none';
+  terminal.innerHTML='';bar.style.width='0%';headline.innerHTML='UNUSUAL ACTIVITY<br>DETECTED';
+  description.textContent='A fictional system-security sequence is running in this browser tab. No files are being accessed, encrypted, or changed.';
+  lines.forEach((line,i)=>timers.push(setTimeout(()=>{addLine(line,i===6?'warn':'');bar.style.width=((i+1)/lines.length*100)+'%';if(i===lines.length-1){headline.textContent='SYSTEM COMPROMISED';description.textContent='This alarming screen is entirely simulated. Your device and files are safe.'}},650+i*850)));
+  // Brief fake crash-screen interlude, then return to the simulated alert.
+  timers.push(setTimeout(()=>{mainPanel.style.display='none';bsod.style.display='block'},8200));
+  timers.push(setTimeout(()=>{bsod.style.display='none';mainPanel.style.display='block'},11200));
+ }
+ function exitDemo(){clearTimers();finished=true;bsod.style.display='none';mainPanel.style.display='none';restore.style.display='block';if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});}
+ document.getElementById('exit').addEventListener('click',exitDemo);
+ document.getElementById('bsodExit').addEventListener('click',exitDemo);
+ document.getElementById('again').addEventListener('click',start);
+ document.getElementById('leave').addEventListener('click',()=>{exitDemo();document.title='Demo ended';});
+ document.getElementById('full').addEventListener('click',()=>{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});});
+ document.addEventListener('keydown',e=>{if(e.shiftKey && (e.key==='!' || e.code==='Digit1'))exitDemo();});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement && !finished){/* Normal browser escape remains available. */}});
+ start();
+})();
+</script>
+</body>
+</html>
